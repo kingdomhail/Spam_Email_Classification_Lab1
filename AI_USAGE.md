@@ -47,6 +47,16 @@
 > 6. **Yêu cầu chất lượng mã nguồn:** Tự động tạo thư mục `outputs/` và `models/` nếu chưa tồn tại; không dùng `plt.show()` làm chặn luồng chạy, lưu trực tiếp tệp ảnh và in thông báo tên mô hình tốt nhất kèm điểm F1-score ra console.
 
 
+#### Lượt 4: Interactive CLI Inference Demo (`src/predict_demo.py`)
+> **Prompt:** Hãy đóng vai trò Kỹ sư Khoa học Dữ liệu và viết mã nguồn hoàn chỉnh cho tệp `src/predict_demo.py` trong dự án phân loại email rác (`Spam_Email_Classification_Lab1`) tuân thủ nghiêm ngặt các yêu cầu kỹ thuật sau:
+> 1. **Nạp tài nguyên đã đóng gói:** Kiểm tra sự tồn tại và nạp bộ trích xuất đặc trưng `models/tfidf_vectorizer.pkl` cùng mô hình chiến thắng `models/best_spam_model.pkl` (Linear SVM) bằng thư viện `joblib`; nếu chưa tìm thấy tệp, in thông báo hướng dẫn người dùng chạy `python src/train_evaluate.py` trước khi thoát chương trình một cách an toàn.
+> 2. **Đồng bộ hóa đường ống tiền xử lý:** Xây dựng lại hàm làm sạch văn bản (`clean_text`) với quy tắc giống hệt module huấn luyện: chuyển về chữ thường, loại bỏ thẻ HTML, đường dẫn URL và dấu câu/khoảng trắng thừa, nhưng **bắt buộc giữ lại các chữ số**; sau đó biến đổi chuỗi đã làm sạch bằng phương thức `.transform()` của `TfidfVectorizer` đã nạp.
+> 3. **Hàm dự đoán & Tính độ tin cậy:** Xây dựng hàm nhận vào một chuỗi nội dung email thô, trả về nhãn phân loại (`SPAM (Thư rác)` nếu nhãn là 1, `NOT SPAM (Thư thường)` nếu nhãn là 0) kèm theo tỷ lệ phần trăm độ tin cậy (`predict_proba` nhân 100 và làm tròn 2 chữ số thập phân).
+> 4. **Chạy thử nghiệm mẫu cố định & Vòng lặp tương tác CLI:**
+>    * Khi khởi chạy chương trình, tự động chạy kiểm thử và in kết quả (nhãn dự đoán + độ tin cậy) cho 2 mẫu email ví dụ chuẩn từ tài liệu dự án: (1) `"URGENT! Your mobile number has won $5,000 cash prize. Call 09061701461 to claim now!"` và (2) `"Hi team, please find attached the meeting notes for tomorrow's Machine Learning lab."`.
+>    * Sau đó mở vòng lặp tương tác trên Terminal cho phép người dùng nhập trực tiếp bất kỳ nội dung email nào từ bàn phím để kiểm tra phân loại ngay lập tức, bỏ qua chuỗi rỗng và thoát sạch sẽ khi người dùng nhập `exit` hoặc `quit`.
+
+
 ## 6. Student Modifications (Các chỉnh sửa & tùy biến của sinh viên)
 * **Xử lý lỗi miền dữ liệu đặc thù:** Tự bổ sung bước lọc chỉ giữ lại các bản ghi thuộc miền nhãn hợp lệ `{'ham', 'spam'}` và loại bỏ dòng trùng lặp sau khi phát hiện bản ghi nhiễu (`{"mode":"full"`) ở cuối tệp `email.csv`.
 * **Kiểm soát chống rò rỉ dữ liệu (Data Leakage):** Ràng buộc thứ tự thực thi bắt buộc chia tập dữ liệu (`train_test_split` kèm tham số `stratify`) trước khi thực hiện EDA chi tiết và trước khi gọi `fit_transform` trên `TfidfVectorizer`.
@@ -56,4 +66,4 @@
 ## 7. Validation Method (Phương pháp kiểm chứng)
 * **Kiểm chứng dữ liệu (Data Audit):** Kiểm tra kích thước bảng (`shape`), giá trị khuyết thiếu (`isnull`) và đối chiếu tỷ lệ phân bố nhãn trước và sau khi chia tách để đảm bảo không phát sinh giá trị `NaN` và giữ nguyên tỷ lệ mất cân bằng lớp (~87,6% `ham` / ~12,4% `spam`).
 * **Kiểm chứng mô hình (Model Validation):** Đánh giá hiệu năng trên tập Test độc lập (1.032 mẫu) thông qua Ma trận nhầm lẫn (`outputs/confusion_matrices.png`) cùng các chỉ số `Precision`, `Recall`, và `F1-score`; đối chiếu kết quả cho thấy **Linear SVM** đạt F1-score cao nhất (**0.9091**) nên được chọn đóng gói thành `models/best_spam_model.pkl`.
-* **Kiểm thử thực tế (Inference Test):** Trực tiếp nhập thử nghiệm các email quảng cáo/lừa đảo và email trao đổi công việc tự soạn (chưa từng xuất hiện trong tập dữ liệu) để kiểm tra độ chính xác và độ tin cậy dự đoán của mô hình.
+* **Kiểm thử thực tế (Inference Test):** Chạy kiểm thử qua CLI (`src/predict_demo.py`) trên các mẫu email chưa từng xuất hiện trong tập dữ liệu: mô hình nhận diện chính xác thư rác quảng cáo (`SPAM`, độ tin cậy `100.00%`) và thư trao đổi công việc (`NOT SPAM`, độ tin cậy `99.58%`), đồng thời xử lý an toàn trường hợp thiếu tệp mô hình hoặc chuỗi nhập rỗng.

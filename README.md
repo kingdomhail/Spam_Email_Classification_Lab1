@@ -104,11 +104,10 @@ python src/predict_demo.py
  ```
 
 ## 7. Example Input-Output (Ví dụ đầu vào - đầu ra)
-- Input 1 (Thư rác quảng cáo): "URGENT! Your mobile number has won $5,000 cash prize. Call 09061701461 to claim now!"
-- Output 1: SPAM (Thư rác) | Độ tin cậy: [Chờ cập nhật]%
-
-- Input 2 (Thư công việc thường): "Hi team, please find attached the meeting notes for tomorrow's Machine Learning lab."
-- Output 2: NOT SPAM (Thư thường) | Độ tin cậy: [Chờ cập nhật]%
+- **Input 1 (Thư rác quảng cáo):** `"URGENT! Your mobile number has won $5,000 cash prize. Call 09061701461 to claim now!"`
+  - **Output 1:** `SPAM (Thư rác) | Confidence: 100.00%`
+- **Input 2 (Thư công việc thường):** `"Hi team, please find attached the meeting notes for tomorrow's Machine Learning lab."`
+  - **Output 2:** `NOT SPAM (Thư thường) | Confidence: 99.58%`
 
 ## 8. Results (Kết quả thực nghiệm trên tập Test)
 | Thuật toán | Accuracy | Precision | Recall | F1-Score |
