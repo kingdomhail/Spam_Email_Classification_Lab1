@@ -2,7 +2,7 @@
 
 ## 1. Tools Used (Công cụ AI đã sử dụng)
 * **Google Gemini:** Hỗ trợ hệ thống hóa kiến thức lý thuyết, rà soát quy trình thiết kế (`Define & Design`) và chuẩn hóa cấu trúc tài liệu dự án.
-* **AI Coding Agent (ví dụ: GitHub Copilot / Cursor / Windsurf):** *(Bạn điền tên công cụ Agent cụ thể mình sử dụng để sinh mã nguồn theo từng module).*
+* **AI Coding Agent:** Visual Studio Code (GitHub Copilot).
 
 ## 2. Main Purposes (Mục đích sử dụng chính)
 * Phân rã yêu cầu của bài thực hành *Practice 1: Classifying Spam Emails* thành các module độc lập theo đúng vòng lặp phát triển chuẩn (Core loop).
@@ -20,12 +20,22 @@
 * Hàm tiền xử lý làm sạch văn bản bằng biểu thức chính quy (`clean_text`) và thiết lập bộ trích xuất đặc trưng `TfidfVectorizer`.
 * Vòng lặp huấn luyện song song 3 thuật toán và xuất biểu đồ Ma trận nhầm lẫn (`train_evaluate.py`).
 * Khung giao diện dòng lệnh phục vụ kiểm thử dự đoán trên email mới (`predict_demo.py`).
-
 ## 5. Prompt Purpose (Mục đích các lượt Prompt)
-* **Lượt 1 (Define & Design):** Đối chiếu yêu cầu bài Lab 1 với quy trình EDA 5 bước của giảng viên và thiết kế kiến trúc phân rã module.
-* **Lượt 2 (Schema & EDA):** Yêu cầu AI Agent tạo module kiểm tra cấu trúc dữ liệu, thực hiện chia phân tầng 80/20 và vẽ các biểu đồ phân tích trên tập Train.
-* **Lượt 3 (Preprocessing & Modeling):** Yêu cầu AI Agent tạo module làm sạch văn bản, biến đổi TF-IDF chống rò rỉ dữ liệu và huấn luyện 3 thuật toán phân loại.
-* **Lượt 4 (Inference Demo):** Yêu cầu AI Agent xây dựng kịch bản nhập liệu tương tác để kiểm thử mô hình trên các mẫu email thực tế.
+* **Lượt 1 (Define & Design):** Phân rã yêu cầu bài Lab 1 theo quy trình EDA 5 bước, thiết kế kiến trúc luồng dữ liệu 6 trạm và xây dựng bộ khung tài liệu nền (`README.md`, `AI_USAGE.md`).
+* **Lượt 2 (Schema & EDA):** Yêu cầu AI Agent tạo module `src/eda.py` để kiểm toán schema, lọc bỏ bản ghi nhiễu ngoài miền `{'ham', 'spam'}`, chia phân tầng 80/20 và xuất lưới biểu đồ phân tích đơn biến, đa biến trên tập Train.
+* **Lượt 3 (Preprocessing & Modeling):** Yêu cầu AI Agent tạo module `src/train_evaluate.py` để làm sạch văn bản, biến đổi TF-IDF chống rò rỉ dữ liệu và huấn luyện đối chiếu 3 thuật toán phân loại.
+* **Lượt 4 (Inference Demo):** Yêu cầu AI Agent tạo module `src/predict_demo.py` phục vụ kiểm thử dự đoán tương tác trên các email mới.
+
+### Phụ lục: Chi tiết nguyên văn các Prompt đã giao cho AI Agent
+
+#### Lượt 2: Schema Audit, Data Splitting & 5-Step EDA (`src/eda.py`)
+> **Prompt:** Hãy đóng vai trò Kỹ sư Khoa học Dữ liệu và viết mã nguồn hoàn chỉnh cho tệp `src/eda.py` trong dự án phân loại email rác (`Spam_Email_Classification_Lab1`) tuân thủ nghiêm ngặt các yêu cầu kỹ thuật sau:
+> 1. **Đọc dữ liệu & Kiểm toán Schema (Bước 1):** Đọc tệp `data/email.csv` (2 cột `Category` và `Message`); in báo cáo kiểm toán cấu trúc ban đầu (`shape`, kiểu dữ liệu, giá trị `null`, bản ghi trùng lặp, tần suất giá trị cột `Category`); lọc giữ miền nhãn hợp lệ `{'ham', 'spam'}` (loại bỏ dòng nhiễu `{"mode":"full"`), xóa trùng lặp và ánh xạ nhãn `label` (`spam` = 1, `ham` = 0).
+> 2. **Chia tách Dữ liệu Phân tầng (Bước 2):** Chia tập sạch thành Train (80%) và Test (20%) theo `Stratified Split` (`random_state=42`); in tỷ lệ lớp để kiểm chứng; khóa kín tập Test và chỉ thực hiện EDA trên tập Train.
+> 3. **Phân tích Đơn biến trên tập Train (Bước 3):** Tạo đặc trưng tạm `char_len` và `digit_count`; vẽ lưới 3 biểu đồ (Bar chart phân bố lớp, Histogram + KDE độ dài ký tự, Boxplot ngoại lai) lưu tại `outputs/eda_univariate.png`.
+> 4. **Phân tích Quan hệ Đa biến theo Nhóm nhãn (Bước 4):** Vẽ lưới 3 biểu đồ (Boxplot độ dài ký tự theo lớp, Boxplot số lượng chữ số theo lớp, Horizontal Bar Top 10 từ khóa tiếng Anh $\ge 3$ ký tự đã lọc stop words trong nhóm `spam`) lưu tại `outputs/eda_bivariate.png`.
+> 5. **Yêu cầu chất lượng mã nguồn:** Tự động tạo thư mục `outputs/` nếu chưa có; không dùng `plt.show()`, lưu trực tiếp ra tệp ảnh và in thông báo hoàn tất ra console.
+
 
 ## 6. Student Modifications (Các chỉnh sửa & tùy biến của sinh viên)
 * **Xử lý lỗi miền dữ liệu đặc thù:** Tự bổ sung bước lọc chỉ giữ lại các bản ghi thuộc miền nhãn hợp lệ `{'ham', 'spam'}` và loại bỏ dòng trùng lặp sau khi phát hiện bản ghi nhiễu (`{"mode":"full"`) ở cuối tệp `email.csv`.

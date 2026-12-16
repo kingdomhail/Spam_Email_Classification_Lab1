@@ -10,6 +10,15 @@ Dự án xây dựng một quy trình Học máy có giám sát (Supervised Lear
 * **Thách thức dữ liệu:** Tập dữ liệu có sự mất cân bằng lớp rõ rệt (~87% thư thường và ~13% thư rác), tồn tại các bản ghi trùng lặp và chứa giá trị nhiễu ngoài miền nhãn hợp lệ ở cuối tệp.
 * **Đối tượng sử dụng:** Người dùng email cá nhân, quản trị viên hệ thống thư điện tử và giảng viên đánh giá bài thực hành học phần Máy học.
 
+### Nguồn dữ liệu & Lý do lựa chọn (Dataset Selection Rationale)
+* **Nguồn dữ liệu:** Bộ dữ liệu *Email Spam Detection Dataset* của tác giả `abdmental01` trên nền tảng Kaggle (`https://www.kaggle.com/datasets/abdmental01/email-spam-dedection`), tệp `email.csv` (~480 KB, 5.573 bản ghi thô, 2 cột `Category` và `Message`).
+* **Lý do lựa chọn (đối chiếu 4 tiêu chí chuẩn):**
+  1. **Tính phù hợp (Relevance):** Dữ liệu cung cấp trực tiếp cặp đầu vào văn bản ($X$) và nhãn phân loại nhị phân đã gán sẵn ($Y \in \{\text{ham}, \text{spam}\}$), đáp ứng đúng yêu cầu bài toán *Supervised Binary Classification*.
+  2. **Quy mô đủ lớn (Size):** Với hơn 5.500 mẫu thực tế, tập dữ liệu vượt xa ngưỡng tối thiểu để trích xuất đặc trưng từ vựng (TF-IDF) và chia tách 80% Train / 20% Test mà vẫn đảm bảo độ tin cậy thống kê.
+  3. **Tính đa dạng (Diversity):** Bao quát nhiều kịch bản thư rác thực tế (quảng cáo trúng thưởng, lừa đảo tài chính, dịch vụ khuyến mãi) xen lẫn các đoạn hội thoại/email trao đổi công việc thường ngày.
+  4. **Chất lượng & Giá trị thực nghiệm (Quality):** Đạt điểm khả dụng (*Usability Score*) cao trên Kaggle, dễ dàng nạp vào quy trình xử lý, đồng thời vẫn chứa các thách thức thực tế (mất cân bằng lớp ~87% `ham` / ~13% `spam`, bản ghi trùng lặp và 1 dòng nhiễu ngoài miền nhãn ở cuối tệp) giúp kiểm chứng hiệu quả của quy trình làm sạch schema và các chỉ số Precision/Recall/F1-score[cite: 8].
+
+
 ## 3. Main Features (Tính năng chính)
 * **Kiểm toán Schema & Làm sạch dữ liệu:** Tự động kiểm tra cấu trúc, kiểu dữ liệu, giá trị khuyết thiếu, trùng lặp và lọc bỏ các bản ghi ngoài miền giá trị hợp lệ `{'ham', 'spam'}`.
 * **Khám phá dữ liệu (EDA 5 bước):** Phân tích đơn biến (phân bố nhãn, phân phối độ dài văn bản, ngoại lai) và đa biến theo nhóm nhãn (độ dài, mật độ chữ số, top từ khóa đặc trưng) trên tập huấn luyện.
