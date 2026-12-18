@@ -15,6 +15,8 @@ EXAMPLE_EMAILS = (
     "Call 09061701461 to claim now!",
     "Hi team, please find attached the meeting notes for tomorrow's "
     "Machine Learning lab.",
+    "Unrealistic Promises: High financial returns with zero risk or unconditional high-value giveaways.",
+    "Suspicious Call-to-Action (CTA): Directing recipients to external unverified links to harvest personal data."
 )
 
 
